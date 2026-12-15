@@ -1,0 +1,42 @@
+{
+  "record_counts": {
+    "customers": 6000,
+    "restaurants": 1000,
+    "delivery_agents": 1500,
+    "orders": 30000
+  },
+  "database_build_seconds": 0.362268,
+  "benchmark_repeats": 5,
+  "join_benchmarks": {
+    "inner_join": {
+      "median_seconds": 0.046973,
+      "min_seconds": 0.044718,
+      "rows_returned": 30000
+    },
+    "left_join": {
+      "median_seconds": 0.020996,
+      "min_seconds": 0.019961,
+      "rows_returned": 6000
+    },
+    "right_join_equivalent": {
+      "median_seconds": 0.028497,
+      "min_seconds": 0.026096,
+      "rows_returned": 30000
+    },
+    "full_outer_equivalent": {
+      "median_seconds": 0.053565,
+      "min_seconds": 0.049818,
+      "rows_returned": 30044
+    },
+    "multi_table_aggregation": {
+      "median_seconds": 0.038594,
+      "min_seconds": 0.037722,
+      "rows_returned": 80
+    },
+    "left_join_query_plan": [
+      "(8, 0, 0, 'SCAN c')",
+      "(10, 0, 0, 'SEARCH o USING INDEX idx_orders_customer (customer_id=?) LEFT-JOIN')"
+    ]
+  },
+  "note": "Synthetic SQLite benchmark; timings depend on hardware, cache and SQLite version."
+}
